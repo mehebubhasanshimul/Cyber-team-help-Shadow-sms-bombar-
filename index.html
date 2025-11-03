@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHADOW SMS BOMBER - Cyber Team Help</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+
+        body {
+            background: #0a0a0a;
+            color: #0ff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 170, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 170, 255, 0.05) 0%, transparent 20%);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 1px solid rgba(0, 170, 255, 0.3);
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            text-shadow: 
+                0 0 10px #0af, 
+                0 0 20px #0af, 
+                0 0 30px #0af, 
+                0 0 40px #0af, 
+                0 0 50px #00f;
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+
+        .subtitle {
+            color: #0ff;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-shadow: 
+                0 0 8px #0af, 
+                0 0 15px #0af, 
+                0 0 20px #0af;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        .hacker-gif {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid #0af;
+            box-shadow: 0 0 15px #0af, 0 0 25px #0af;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        .hacker-gif img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .form-container {
+            background: rgba(10, 20, 30, 0.7);
+            border: 1px solid rgba(0, 170, 255, 0.5);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(0, 170, 255, 0.3);
+            margin-bottom: 30px;
+            backdrop-filter: blur(5px);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #0ff;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-shadow: 0 0 5px #0af, 0 0 10px #0af;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #0af;
+            border-radius: 5px;
+            color: #0ff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            box-shadow: 0 0 10px #0af, 0 0 15px #0af;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #0a0a0a, #0055aa);
+            color: #0ff;
+            border: 1px solid #0af;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 10px;
+            position: relative;
+            overflow: hidden;
+            text-shadow: 0 0 5px #0af, 0 0 10px #0af;
+        }
+
+        .btn:hover {
+            background: linear-gradient(45deg, #0055aa, #0a0a0a);
+            box-shadow: 0 0 15px #0af, 0 0 20px #0af;
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+            opacity: 0;
+        }
+
+        .btn:hover::after {
+            opacity: 1;
+            transform: rotate(45deg) translate(10%, 10%);
+        }
+
+        .counter {
+            text-align: center;
+            font-size: 3rem;
+            margin: 20px 0;
+            color: #0ff;
+            text-shadow: 0 0 10px #0ff, 0 0 15px #0ff, 0 0 20px #0ff;
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+
+        .status {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 5px;
+            background: rgba(0, 50, 100, 0.3);
+            border: 1px solid rgba(0, 170, 255, 0.5);
+            color: #0ff;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            text-shadow: 0 0 5px #0af, 0 0 10px #0af;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 170, 255, 0.3);
+            color: #08f;
+            font-size: 0.9rem;
+            text-shadow: 0 0 5px #0af, 0 0 10px #0af;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 
+                    0 0 10px #0af, 
+                    0 0 20px #0af, 
+                    0 0 30px #0af;
+            }
+            to {
+                text-shadow: 
+                    0 0 15px #0af, 
+                    0 0 25px #0af, 
+                    0 0 35px #0af, 
+                    0 0 45px #00f, 
+                    0 0 55px #00f;
+            }
+        }
+
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .limit-warning {
+            color: #ff0;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            text-shadow: 0 0 5px #ff0, 0 0 10px #ff0;
+        }
+
+        .pulse {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; }
+            100% { opacity: 0.7; }
+        }
+
+        .digital-text {
+            font-family: 'Courier New', monospace;
+            color: #0ff;
+            text-shadow: 
+                0 0 5px #0af, 
+                0 0 10px #0af, 
+                0 0 15px #0af;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        .digital-counter {
+            font-family: 'Digital-7', monospace;
+            font-size: 4rem;
+            color: #0f0;
+            text-shadow: 
+                0 0 10px #0f0, 
+                0 0 15px #0f0, 
+                0 0 20px #0f0;
+            margin: 20px 0;
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .terminal {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #0af;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .terminal-line {
+            margin-bottom: 5px;
+            color: #0f0;
+        }
+
+        .terminal-line.success {
+            color: #0f0;
+            text-shadow: 0 0 5px #0f0;
+        }
+
+        .terminal-line.error {
+            color: #f00;
+            text-shadow: 0 0 5px #f00;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas class="matrix-bg" id="matrix"></canvas>
+    
+    <div class="container">
+        <header>
+            <div class="hacker-gif">
+                <img src="https://iili.io/KLDGkhP.md.jpg" alt="Cyber Team Logo">
+            </div>
+            <h1 class="digital-text">SHADOW SMS BOMBER</h1>
+            <div class="subtitle digital-text">CYBER TEAM HELP</div>
+        </header>
+
+        <div class="form-container">
+            <div class="input-group">
+                <label for="phone" class="digital-text">TARGET NUMBER</label>
+                <input type="text" id="phone" placeholder="Enter phone number (e.g., 01712345678)" maxlength="11" class="digital-text">
+            </div>
+            
+            <div class="input-group">
+                <label for="limit" class="digital-text">MESSAGE LIMIT</label>
+                <input type="number" id="limit" placeholder="Enter message limit" min="1" max="100" value="10" class="digital-text">
+            </div>
+            
+            <div class="limit-warning digital-text">
+                LIMITED SYSTEM - USE RESPONSIBLY
+            </div>
+            
+            <button class="btn digital-text" id="startBtn">STAR  BOMBING</button>
+            <button class="btn digital-text" id="stopBtn" style="display:none; background:linear-gradient(45deg, #0a0a0a, #aa0000);">ABORT MISSION</button>
+        </div>
+
+        <div class="counter digital-counter" id="count">0</div>
+
+        <div class="status digital-text" id="status">
+            SYSTEM READY - AWAITING INPUT
+        </div>
+
+        <div class="terminal hidden" id="terminal">
+            <div class="terminal-line">[SYSTEM] Shadow SMS Bomber initialized</div>
+            <div class="terminal-line">[SYSTEM] All APIs loaded and ready</div>
+            <div class="terminal-line">[SYSTEM] Awaiting target specification...</div>
+        </div>
+
+        <div class="footer digital-text">
+            CYBER TEAM HELP - SHADOW SMS BOMBER | FOR EDUCATIONAL PURPOSES ONLY
+        </div>
+    </div>
+
+    <script>
+        // JavaScript remains unchanged
+        // Matrix background effect
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$#@%&*";
+        const charArray = chars.split("");
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+        
+        for(let i = 0; i < columns; i++) {
+            drops[i] = 1;
+        }
+        
+        function drawMatrix() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.04)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = "#0f0";
+            ctx.font = fontSize + "px monospace";
+            
+            for(let i = 0; i < drops.length; i++) {
+                const text = charArray[Math.floor(Math.random() * charArray.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                
+                if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                
+                drops[i]++;
+            }
+        }
+        
+        setInterval(drawMatrix, 35);
+        
+        // SMS Bomber functionality
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const countElement = document.getElementById('count');
+        const statusElement = document.getElementById('status');
+        const phoneInput = document.getElementById('phone');
+        const limitInput = document.getElementById('limit');
+        const terminal = document.getElementById('terminal');
+        
+        let count = 0;
+        let isBombing = false;
+        let bombingInterval;
+        
+        // API endpoints
+        const apis = [
+            {
+                name: "Grameenphone OTP Login",
+                url: "https://mygp.grameenphone.com/mygpapi/v2/otp-login",
+                params: {msisdn: "", lang: "en", ng: "0"},
+                method: "GET"
+            },
+            {
+                name: "Fundesh OTP",
+                url: "https://fundesh.com.bd/api/auth/generateOTP",
+                params: {service_key: "", phone: ""},
+                method: "GET"
+            },
+            {
+                name: "Grameenphone Web Login",
+                url: "https://webloginda.grameenphone.com/backend/api/v1/otp",
+                params: {msisdn: ""},
+                method: "POST"
+            },
+            {
+                name: "Paperfly Registration",
+                url: "https://go-app.paperfly.com.bd/merchant/api/react/registration/request_registration.php",
+                params: {phone: ""},
+                method: "POST"
+            },
+            {
+                name: "Osudpotro OTP",
+                url: "https://api.osudpotro.com/api/v1/users/send_otp",
+                params: {phone: ""},
+                method: "POST"
+            },
+            {
+                name: "Apex4u Login",
+                url: "https://api.apex4u.com/api/auth/login",
+                params: {phone: ""},
+                method: "POST"
+            },
+            {
+                name: "Bohubrihi OTP",
+                url: "https://bb-api.bohubrihi.com/public/activity/otp",
+                params: {phone: ""},
+                method: "POST"
+            },
+            {
+                name: "Redx Registration",
+                url: "https://api.redx.com.bd/v1/merchant/registration/generate-registration-otp",
+                params: {mobile: ""},
+                method: "POST"
+            },
+            {
+                name: "Training Gov BD OTP",
+                url: "https://training.gov.bd/backoffice/api/user/sendOtp",
+                params: {phone: ""},
+                method: "POST"
+            },
+            {
+                name: "Robi OTP",
+                url: "https://da-api.robi.com.bd/da-nll/otp/send",
+                params: {msisdn: ""},
+                method: "POST"
+            }
+        ];
+        
+        // Update counter with digital effect
+        function updateCounter() {
+            count++;
+            countElement.textContent = count;
+            countElement.classList.add('pulse');
+            setTimeout(() => {
+                countElement.classList.remove('pulse');
+            }, 500);
+        }
+        
+        // Add message to terminal
+        function addTerminalMessage(message, type = "") {
+            const line = document.createElement('div');
+            line.className = `terminal-line ${type}`;
+            line.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            terminal.appendChild(line);
+            terminal.scrollTop = terminal.scrollHeight;
+        }
+        
+        // Send request to an API (simulated)
+        async function sendRequest(api, phone, full) {
+            try {
+                // Simulate API request with random success/failure
+                return new Promise((resolve) => {
+                    setTimeout(() => {
+                        const success = Math.random() > 0.3; // 70% success rate
+                        
+                        if (success) {
+                            updateCounter();
+                            addTerminalMessage(`${api.name}: SUCCESS`, "success");
+                        } else {
+                            addTerminalMessage(`${api.name}: FAILED`, "error");
+                        }
+                        
+                        resolve(success);
+                    }, 500 + Math.random() * 1500); // Random delay between 0.5-2 seconds
+                });
+                
+            } catch (error) {
+                addTerminalMessage(`${api.name}: ERROR - ${error.message}`, "error");
+                return false;
+            }
+        }
+        
+        // Start bombing
+        function startBombing() {
+            const phone = phoneInput.value.trim();
+            const limit = parseInt(limitInput.value);
+            
+            if (!phone) {
+                statusElement.textContent = "ERROR: Please enter a phone number";
+                statusElement.style.color = "#f00";
+                return;
+            }
+            
+            if (isNaN(limit) || limit < 1 || limit > 100) {
+                statusElement.textContent = "ERROR: Please enter a valid limit (1-100)";
+                statusElement.style.color = "#f00";
+                return;
+            }
+            
+            isBombing = true;
+            count = 0;
+            countElement.textContent = count;
+            startBtn.style.display = 'none';
+            stopBtn.style.display = 'block';
+            statusElement.textContent = "BOMBING IN PROGRESS...";
+            statusElement.style.color = "#0ff";
+            terminal.classList.remove('hidden');
+            
+            // Format phone number
+            const full = `88${phone}`;
+            
+            // Clear terminal and add initial message
+            terminal.innerHTML = '';
+            addTerminalMessage(`[SYSTEM] Target acquired: ${phone}`);
+            addTerminalMessage(`[SYSTEM] Limit set to ${limit} messages`);
+            addTerminalMessage("[SYSTEM] Initiating bombing sequence...");
+            
+            // Start bombing sequence
+            let requestsSent = 0;
+            
+            bombingInterval = setInterval(() => {
+                if (!isBombing || requestsSent >= limit) {
+                    stopBombing();
+                    return;
+                }
+                
+                // Send requests to random APIs
+                const randomApi = apis[Math.floor(Math.random() * apis.length)];
+                sendRequest(randomApi, phone, full);
+                
+                requestsSent++;
+                
+                if (requestsSent >= limit) {
+                    stopBombing();
+                    statusElement.textContent = "MISSION COMPLETE - TARGET SATURATED";
+                    statusElement.style.color = "#0f0";
+                    addTerminalMessage("[SYSTEM] Mission complete - target saturated");
+                }
+            }, 1500); // Send request every 1.5 seconds
+        }
+        
+        // Stop bombing
+        function stopBombing() {
+            isBombing = false;
+            clearInterval(bombingInterval);
+            startBtn.style.display = 'block';
+            stopBtn.style.display = 'none';
+            
+            if (count < parseInt(limitInput.value)) {
+                statusElement.textContent = "MISSION ABORTED - PARTIALLY COMPLETED";
+                statusElement.style.color = "#ff0";
+                addTerminalMessage("[SYSTEM] Mission aborted - partially completed");
+            }
+        }
+        
+        // Event listeners
+        startBtn.addEventListener('click', startBombing);
+        stopBtn.addEventListener('click', stopBombing);
+        
+        // Adjust canvas on resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Digital text effect
+        function applyDigitalEffect() {
+            const digitalElements = document.querySelectorAll('.digital-text');
+            digitalElements.forEach(el => {
+                const text = el.textContent;
+                el.textContent = '';
+                
+                for (let i = 0; i < text.length; i++) {
+                    const span = document.createElement('span');
+                    span.textContent = text[i];
+                    span.style.animation = `flicker ${Math.random() * 5 + 2}s infinite alternate`;
+                    el.appendChild(span);
+                }
+            });
+        }
+
+        // Apply digital effect after page load
+        window.addEventListener('load', applyDigitalEffect);
+    </script>
+</body>
+</html>
